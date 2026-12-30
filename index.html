@@ -171,6 +171,76 @@
                 <button onclick="switchTab('izin'); toggleMobileMenu();" data-tab="izin" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="home" class="w-4 h-4"></i> Izin Pulang</button>
                 <button onclick="switchTab('kamar'); toggleMobileMenu();" data-tab="kamar" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="sparkles" class="w-4 h-4"></i> Penilaian Kamar</button>
                 <button onclick="switchTab('siswa'); toggleMobileMenu();" data-tab="siswa" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="users" class="w-4 h-4"></i> Data Siswa</button>
+                <button onclick="switchTab('wali'); toggleMobileMenu();" data-tab="wali" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="user-check" class="w-4 h-4"></i> Wali Asuh & Asrama</button>
+                <button onclick="switchTab('positif'); toggleMobileMenu();" data-tab="positif" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="award" class="w-4 h-4"></i> Siswa Positif (+)</button>
+                <button onclick="switchTab('pelanggaran'); toggleMobileMenu();" data-tab="pelanggaran" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Pelanggaran (-)</button>
+                <button onclick="switchTab('rekap'); toggleMobileMenu();" data-tab="rekap" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Rekap & Export CSV</button>
+                <div class="pt-3 mt-3 border-t border-cream-300">
+                    <button onclick="switchTab('settings'); toggleMobileMenu();" data-tab="settings" class="mob-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-taupe-600"><i data-lucide="database" class="w-4 h-4"></i> Google Sheets DB</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-cream-300">
+            <div>
+                <h2 id="page-title" class="text-xl sm:text-2xl font-bold text-taupe-800 tracking-tight">Dashboard</h2>
+                <p id="page-subtitle" class="text-xs sm:text-sm text-taupe-400">Ringkasan kehadiran, poin kebaikan, dan kedisiplinan siswa.</p>
+            </div>
+            <div class="text-xs font-medium text-taupe-500 bg-cream-200 border border-cream-400 px-3 py-1.5 rounded-xl w-fit" id="current-date-label"></div>
+        </div>
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 shadow-xs">
+                    <div class="text-xs font-semibold text-taupe-400 uppercase">Total Siswa</div>
+                    <div class="text-2xl font-bold text-taupe-800 mt-1" id="dash-total-students">0</div>
+                    <div class="text-[11px] text-taupe-500 mt-1" id="dash-total-wali">0 Wali Asuh & Asrama</div>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 shadow-xs">
+                    <div class="text-xs font-semibold text-taupe-400 uppercase">Hadir Hari Ini</div>
+                    <div class="text-2xl font-bold text-gold-700 mt-1" id="dash-hadir-today">0</div>
+                    <div class="text-[11px] text-taupe-500 mt-1" id="dash-absen-log">0 log absensi hari ini</div>
+                </div>
+                <div class="bg-gold-100 border border-gold-200 rounded-2xl p-4 shadow-xs">
+                    <div class="text-xs font-semibold text-gold-700 uppercase">Total Kebaikan (+)</div>
+                    <div class="text-2xl font-bold text-gold-700 mt-1" id="dash-total-positive">+0</div>
+                    <div class="text-[11px] text-taupe-600 mt-1">Akumulasi poin positif</div>
+                </div>
+                <div class="bg-rust-100 border border-rust-200 rounded-2xl p-4 shadow-xs">
+                    <div class="text-xs font-semibold text-rust-600 uppercase">Total Pelanggaran (-)</div>
+                    <div class="text-2xl font-bold text-rust-600 mt-1" id="dash-total-violation">-0</div>
+                    <div class="text-[11px] text-rust-700 mt-1">Akumulasi poin pelanggaran</div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 shadow-xs space-y-3">
+                    <h3 class="font-bold text-taupe-800 text-sm">Top 5 Siswa (Skor Netto)</h3>
+                    <div id="dash-top-students" class="space-y-2"></div>
+                </div>
+                <div class="bg-cream-50 border border-cream-400 rounded-2xl p-5 shadow-xs space-y-3">
+                    <h3 class="font-bold text-taupe-800 text-sm">Aktivitas Poin Terbaru</h3>
+                    <div id="dash-recent-points" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: ABSENSI HARIAN ================= -->
+        <section id="tab-absensi" class="tab-content hidden fade-in space-y-4">
+            <div class="bg-cream-50 border border-cream-400 rounded-2xl p-4 shadow-xs space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-taupe-800 text-sm">Filter & Wali Piket</h3>
+                        <p class="text-xs text-taupe-400">Pilih tanggal, sesi kegiatan, dan wali piket sebelum mengisi absen.</p>
+                    </div>
+                    <button onclick="markAllPresent()" class="bg-taupe-500 hover:bg-taupe-600 text-cream-50 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 w-fit">
+                        <i data-lucide="check-check" class="w-4 h-4"></i> Tandai Semua Hadir
+                    </button>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-cream-300">
                     <div>
                         <label class="block text-xs font-semibold text-taupe-600 mb-1">Tanggal</label>
@@ -1028,7 +1098,8 @@ function responseJson(obj) {
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeSection = document.getElementById(`tab-${tabId}`);
+            if (activeSection) activeSection.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn, .mob-nav-btn').forEach(b => {
                 if (b.dataset.tab === tabId) {
@@ -1040,8 +1111,10 @@ function responseJson(obj) {
                 }
             });
 
-            document.getElementById('page-title').textContent = PAGE_META[tabId][0];
-            document.getElementById('page-subtitle').textContent = PAGE_META[tabId][1];
+            const titleEl = document.getElementById('page-title');
+            const subtitleEl = document.getElementById('page-subtitle');
+            if (titleEl && PAGE_META[tabId]) titleEl.textContent = PAGE_META[tabId][0];
+            if (subtitleEl && PAGE_META[tabId]) subtitleEl.textContent = PAGE_META[tabId][1];
 
             refreshAll();
         }
@@ -1453,38 +1526,6 @@ function responseJson(obj) {
             db.penilaianKamar = db.penilaianKamar.filter(x => x.id !== id);
             saveDB(); renderRoomEvalSection();
             showToast('Riwayat penilaian kamar dihapus');
-        }
-
-        function setAbs(studentId, status) {
-            const date = document.getElementById('abs-date').value;
-            const session = document.getElementById('abs-session').value;
-            const idx = db.attendance.findIndex(a => a.date === date && a.session === session && a.studentId === studentId);
-            if (idx >= 0) db.attendance[idx].status = status;
-            else db.attendance.push({ date, session, studentId, status, note: '' });
-            saveDB(); renderAttendanceTable(); renderDashboard();
-        }
-
-        function setAbsNote(studentId, note) {
-            const date = document.getElementById('abs-date').value;
-            const session = document.getElementById('abs-session').value;
-            const idx = db.attendance.findIndex(a => a.date === date && a.session === session && a.studentId === studentId);
-            if (idx >= 0) db.attendance[idx].note = note;
-            else db.attendance.push({ date, session, studentId, status: 'H', note });
-            saveDB(); showToast('Catatan absensi disimpan');
-        }
-
-        function markAllPresent() {
-            const date = document.getElementById('abs-date').value;
-            const session = document.getElementById('abs-session').value;
-            const dormFilter = document.getElementById('abs-dorm-filter').value;
-            const list = db.students.filter(s => dormFilter === 'ALL' || s.dorm === dormFilter);
-            list.forEach(s => {
-                const idx = db.attendance.findIndex(a => a.date === date && a.session === session && a.studentId === s.id);
-                if (idx >= 0) db.attendance[idx].status = 'H';
-                else db.attendance.push({ date, session, studentId: s.id, status: 'H', note: '' });
-            });
-            saveDB(); renderAttendanceTable(); renderDashboard();
-            showToast(`${list.length} siswa ditandai Hadir`);
         }
 
         // ================= SISWA & PROFIL =================
